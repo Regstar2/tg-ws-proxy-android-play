@@ -106,6 +106,7 @@ internal class RouteProbeNetworkSteps(
                 ssl.use { tls ->
                     tls.soTimeout = config.readTimeoutMs.toInt()
                     val params = tls.sslParameters
+                    params.endpointIdentificationAlgorithm = "HTTPS"
                     params.serverNames = listOf(SNIHostName(sniHost))
                     tls.sslParameters = params
                     tls.startHandshake()
@@ -135,6 +136,7 @@ internal class RouteProbeNetworkSteps(
                 ssl.use { tls ->
                     tls.soTimeout = config.readTimeoutMs.toInt()
                     val params = tls.sslParameters
+                    params.endpointIdentificationAlgorithm = "HTTPS"
                     params.serverNames = listOf(SNIHostName(sniHost))
                     tls.sslParameters = params
                     tls.startHandshake()
@@ -193,6 +195,7 @@ internal class RouteProbeNetworkSteps(
                     ssl.use { tls ->
                         tls.soTimeout = config.readTimeoutMs.toInt()
                         val params = tls.sslParameters
+                        params.endpointIdentificationAlgorithm = "HTTPS"
                         params.serverNames = listOf(SNIHostName(sniHost))
                         tls.sslParameters = params
                         tls.startHandshake()

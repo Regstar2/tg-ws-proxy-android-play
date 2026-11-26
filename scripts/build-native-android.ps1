@@ -40,7 +40,7 @@ $targets = @{
 }
 
 $saved = @{}
-foreach ($name in @('GOOS', 'GOARCH', 'GOARM', 'CGO_ENABLED', 'CC')) {
+foreach ($name in @('GOOS', 'GOARCH', 'GOARM', 'CGO_ENABLED', 'CC', 'CGO_LDFLAGS')) {
     $saved[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
 }
 
@@ -101,6 +101,7 @@ try {
         $env:GOARCH = $target.GoArch
         $env:CGO_ENABLED = '1'
         $env:CC = $clang
+        $env:CGO_LDFLAGS = '-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384'
         [Environment]::SetEnvironmentVariable('GOARM', $target.GoArm, 'Process')
 
         Write-Host "==> Building $abi (GOARCH=$($target.GoArch), API=$ApiLevel)"

@@ -93,6 +93,7 @@ fun SettingsNavigationCard(
     onCloudflareClick: () -> Unit,
     onDiagnosticsLogsClick: () -> Unit,
     onUpdatesClick: () -> Unit,
+    onPrivacyClick: () -> Unit,
     onFeedbackClick: () -> Unit,
     onAppClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -137,6 +138,11 @@ fun SettingsNavigationCard(
                 title = stringResource(R.string.update_title),
                 subtitle = stringResource(R.string.update_subtitle),
                 onClick = onUpdatesClick,
+            )
+            SettingsNavigationRow(
+                title = stringResource(R.string.play_privacy_title),
+                subtitle = stringResource(R.string.play_privacy_subtitle),
+                onClick = onPrivacyClick,
             )
             SettingsNavigationRow(
                 title = stringResource(R.string.feedback_title),
@@ -254,8 +260,9 @@ fun SettingsHomeScreen(
             onCloudflareClick = { onNavigate(SettingsPage.CLOUDFLARE) },
             onDiagnosticsLogsClick = { onNavigate(SettingsPage.DIAGNOSTICS_LOGS) },
             onUpdatesClick = {
-                context.startActivity(Intent(context, UpdateActivity::class.java))
+                openPlayListing(context)
             },
+            onPrivacyClick = { context.startActivity(Intent(context, PlayPrivacyActivity::class.java)) },
             onFeedbackClick = {
                 context.startActivity(Intent(context, FeedbackActivity::class.java))
             },

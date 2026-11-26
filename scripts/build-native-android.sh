@@ -38,6 +38,7 @@ for abi in armeabi-v7a arm64-v8a; do
     # Go/cgo starts CC with execve; run NDK shell wrappers through Termux Bash
     # so Linux-host shebangs such as /usr/bin/env are not required.
     export CC="$BASH_BIN $compiler"
+    export CGO_LDFLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
     if [[ "$abi" == armeabi-v7a ]]; then export GOARM=7; else unset GOARM || true; fi
     "$GO_BIN" build -buildmode=c-shared -trimpath -o "$out" .
   )

@@ -8,8 +8,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.LocaleList
-import android.os.PowerManager
-import android.provider.Settings as AndroidSettings
 import android.service.quicksettings.TileService
 import android.util.Log
 import android.content.ClipData
@@ -176,7 +174,14 @@ class MainActivity : ComponentActivity() {
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) {
-        // Ignored in this example, but handles Tiramisu+ notifications
+        // The local service can still be stopped from the app if notification access is denied.
+    }
+
+    internal fun requestProxyNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -198,10 +203,6 @@ class MainActivity : ComponentActivity() {
 
         PersistentLogStore.initIfNeeded(this)
         
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        checkBatteryOptimizations()
         
         setContent {
             val prefs = remember { getSharedPreferences("ProxyPrefs", Context.MODE_PRIVATE) }
@@ -253,29 +254,12 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         )
-                        AppUpdateStartupPrompt(
-                            enabledForLaunch = intent?.action != TileService.ACTION_QS_TILE_PREFERENCES,
-                        )
                     }
                 }
             }
         }
     }
 
-    private fun checkBatteryOptimizations() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
-            if (!pm.isIgnoringBatteryOptimizations(packageName)) {
-                try {
-                    val intent = Intent(AndroidSettings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                    intent.data = Uri.parse("package:$packageName")
-                    startActivity(intent)
-                } catch (e: Exception) {
-                    Toast.makeText(this, getString(R.string.background_permission_failed), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1651,6 +1635,11 @@ private fun ProxyScreen(
     }
 
     Scaffold(
+        bottomBar = {
+            if (currentPage == ProxyScreenPage.Main && !hasOpenModal) {
+                MainScreenBanner()
+            }
+        },
         topBar = {
             TopAppBar(
                 title = {
@@ -1781,7 +1770,12 @@ private fun ProxyScreen(
                     ) { running ->
                         Button(
                             onClick = {
-                                if (running) stopProxyAction() else startProxyAction()
+                                if (running) {
+                                    stopProxyAction()
+                                } else {
+                                    startProxyAction()
+                                    (context as? MainActivity)?.requestProxyNotificationPermission()
+                                }
                             },
                             modifier = Modifier
                                 .fillMaxWidth()

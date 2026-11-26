@@ -17,7 +17,6 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.nio.charset.StandardCharsets
 import java.security.SecureRandom
-import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
 import java.util.Base64
 import java.util.Date
@@ -25,7 +24,6 @@ import java.util.Locale
 import javax.net.ssl.SNIHostName
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
-import javax.net.ssl.X509TrustManager
 
 data class UpstreamSweepReport(
     val fileName: String,
@@ -101,11 +99,7 @@ object UpstreamDiagnostics {
         "149.154.172.100",
         "185.76.151.100",
     )
-    private val sslContext: SSLContext by lazy {
-        SSLContext.getInstance("TLS").apply {
-            init(null, arrayOf<javax.net.ssl.TrustManager>(TrustAllManager), SecureRandom())
-        }
-    }
+    private val sslContext: SSLContext get() = UpstreamDiagnosticsSsl.sslContext
 
     suspend fun runSweep(
         context: Context,
@@ -282,6 +276,7 @@ object UpstreamDiagnostics {
                 sslSocket.use { tls ->
                     tls.soTimeout = HANDSHAKE_TIMEOUT_MS
                     val params = tls.sslParameters
+                    params.endpointIdentificationAlgorithm = "HTTPS"
                     params.serverNames = listOf(SNIHostName(domain))
                     tls.sslParameters = params
                     tls.startHandshake()
@@ -469,11 +464,4 @@ object UpstreamDiagnostics {
         }
     }
 
-    private object TrustAllManager : X509TrustManager {
-        override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = Unit
-
-        override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) = Unit
-
-        override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-    }
 }

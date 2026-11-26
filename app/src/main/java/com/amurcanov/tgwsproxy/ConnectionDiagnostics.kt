@@ -274,6 +274,7 @@ object ConnectionDiagnostics {
                     tls.use {
                         tls.soTimeout = HANDSHAKE_MS
                         val params = tls.sslParameters
+                        params.endpointIdentificationAlgorithm = "HTTPS"
                         params.serverNames = listOf(SNIHostName(sniHost))
                         tls.sslParameters = params
                         tls.startHandshake()
@@ -364,15 +365,7 @@ object ConnectionDiagnostics {
     }
 }
 
-/** Shared trust-all SSL for diagnostics only. */
+/** System-trusted TLS for diagnostics. */
 internal object UpstreamDiagnosticsSsl {
-    val sslContext by lazy {
-        javax.net.ssl.SSLContext.getInstance("TLS").apply {
-            init(null, arrayOf(object : javax.net.ssl.X509TrustManager {
-                override fun checkClientTrusted(chain: Array<java.security.cert.X509Certificate>, authType: String) = Unit
-                override fun checkServerTrusted(chain: Array<java.security.cert.X509Certificate>, authType: String) = Unit
-                override fun getAcceptedIssuers(): Array<java.security.cert.X509Certificate> = emptyArray()
-            }), SecureRandom())
-        }
-    }
+    val sslContext by lazy { javax.net.ssl.SSLContext.getDefault() }
 }

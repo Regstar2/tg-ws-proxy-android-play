@@ -3,8 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val releaseVersionCode = 66
-val releaseVersionName = "1.11.10"
+val releaseVersionCode = 67
+val releaseVersionName = "1.11.11"
 // Explicit opt-in: sign the debug-only Worker smoke APK with the existing release key.
 val signedWorkerSmoke = System.getenv("TGWS_SIGNED_WORKER_SMOKE") == "1"
 val isolatedAbiSmoke = providers.gradleProperty("isolatedAbiSmoke").orNull == "true"
@@ -62,7 +62,7 @@ tasks.named("preBuild") {
 
 android {
     namespace = "com.amurcanov.tgwsproxy"
-    compileSdk = 35
+    compileSdk = 36
     if (isTermuxHost) {
         buildToolsVersion = System.getenv("ANDROID_BUILD_TOOLS_VERSION") ?: "35.0.0"
     }
@@ -70,7 +70,7 @@ android {
     defaultConfig {
         applicationId = "io.github.regstar2.tgwsproxy"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = releaseVersionCode
         versionName = releaseVersionName
 
@@ -102,6 +102,7 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField("String", "YANDEX_BANNER_UNIT_ID", "\"demo-banner-yandex\"")
             buildConfigField("boolean", "PERSISTENT_DIAGNOSTICS_DEFAULT_ENABLED", (!signedWorkerSmoke).toString())
             if (!signedWorkerSmoke) {
                 applicationIdSuffix = if (isolatedAbiSmoke) ".abismoke" else ".debug"
@@ -113,6 +114,7 @@ android {
             }
         }
         release {
+            buildConfigField("String", "YANDEX_BANNER_UNIT_ID", "\"R-M-20513677-1\"")
             buildConfigField("boolean", "PERSISTENT_DIAGNOSTICS_DEFAULT_ENABLED", "false")
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
@@ -183,9 +185,9 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material")
-    implementation("net.java.dev.jna:jna:5.14.0@aar")
+    implementation("net.java.dev.jna:jna:5.18.1@aar")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.android.tools.build:apksig:8.5.2")
+    implementation("com.yandex.android:mobileads:8.6.0")
     implementation("androidx.compose.material:material-icons-extended")
 
     testImplementation("junit:junit:4.13.2")
