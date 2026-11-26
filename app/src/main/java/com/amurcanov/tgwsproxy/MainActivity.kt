@@ -3408,7 +3408,7 @@ fun InfoDialog(onDismiss: () -> Unit) {
                 )
 
                 Text(
-                    text = stringResource(R.string.info_current_build_body),
+                    text = stringResource(R.string.info_current_build_body) + "\n\n" + stringResource(R.string.yandex_sdk_attribution),
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
@@ -3470,7 +3470,7 @@ fun InfoDialog(onDismiss: () -> Unit) {
                     text = "→ Regstar2/TgWsProxy_Android",
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 2.dp, start = 8.dp).clickable {
-                        openLink("https://github.com/Regstar2/TgWsProxy_Android")
+                        openLink("https://github.com/Regstar2/tg-ws-proxy-android-play")
                     },
                 )
                 Spacer(modifier = Modifier.height(8.dp))
@@ -3494,7 +3494,7 @@ fun InfoDialog(onDismiss: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     OutlinedButton(
-                        onClick = { openLink("https://github.com/Regstar2/TgWsProxy_Android") },
+                        onClick = { openLink("https://github.com/Regstar2/tg-ws-proxy-android-play") },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(stringResource(R.string.about_open_repo))

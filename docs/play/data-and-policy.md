@@ -19,3 +19,11 @@ RU description: Приложение запускает локальный пр�
 EN title: TgWsProxy Android. Short description: Local Telegram proxy with configurable routes and diagnostics.
 
 EN description: Run a local proxy for Telegram on Android, configure connection routes, view proxy status and diagnostics, and control startup and shutdown. Not an official Telegram app or a system VPN. Contains advertising. Connectivity depends on the network and selected endpoints.
+
+## Additional distribution gates (2026-11-26)
+Yandex SDK EULA requires attribution in About and the download description. Added About attribution; include "Developed with the use of Yandex Mobile Ads SDK" in listing and package description.
+https://yandex.com/legal/mobileads_sdk_agreement/en
+https://ads.yandex.com/helpcenter/en/dev/android/gdpr
+https://ads.yandex.com/helpcenter/en/dev/android/app-privacy-android
+GDPR requires real choice for applicable users; the present candidate sets false, not an asserted opt-in. A release to GDPR jurisdictions is not approved pending a compliant consent flow and region/distribution decision. Do not equate false with absence of SDK data processing.
+GPL-3.0 combined distribution with a proprietary SDK is not cleared by the SDK EULA alone. Upstream copyright-holder linking permission (or compatible licensing) must be verified before distributing the combined app. See https://www.gnu.org/licenses/gpl-faq.html . No outbound rights request has been sent.

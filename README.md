@@ -17,3 +17,5 @@ JDK 17, Android SDK 36, NDK (рекомендуется r28+), Go согласн
 Для полного CI задайте BUNDLETOOL_JAR и запустите scripts/ci.ps1. Подписание требует согласованного ключа загрузки; scripts/release.ps1 создаёт локальный AAB, без публикации.
 
 [Приёмка и блокеры](docs/play/acceptance.md) · [Данные и декларации](docs/play/data-and-policy.md) · [Лицензия](LICENSE)
+
+Developed with the use of Yandex Mobile Ads SDK.
