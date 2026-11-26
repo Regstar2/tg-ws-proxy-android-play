@@ -14,6 +14,7 @@ code=(src/"java/com/amurcanov/tgwsproxy/MainActivity.kt").read_text(encoding="ut
 assert "MainScreenBanner()" in code and "!hasOpenModal" in code
 gradle=(root/"app/build.gradle.kts").read_text(encoding="utf-8")
 assert 'targetSdk = 36' in gradle
+assert 'splits {' not in gradle, 'Use bundletool ABI splits, not legacy APK splits'
 assert 'demo-banner-yandex' in gradle.split("debug {",1)[1].split("release {",1)[0]
 assert 'R-M-20513677-1' in gradle.split("release {",1)[1]
 for file in src.rglob("*.kt"):
